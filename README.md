@@ -1,4 +1,4 @@
-# ❄️ FrostByte — High-Altitude Snow Tourist Safety & Offline Bluetooth Mesh SOS
+# ❄️ ICEGUARD — Isolated Cold-zone Emergency & Geospatial Rescue Dispatch
 
 > **Autonomous offline-first emergency response and Bluetooth Low Energy (BLE) mesh relay system for tourists in remote, high-altitude snow regions of India.**
 
@@ -19,7 +19,7 @@ Every year, trekkers and tourists traveling through remote high-altitude snow re
 
 ## 💡 Proposed Solution
 
-**FrostByte** is an **offline-first tourist safety and emergency relay platform** built for zero-connectivity snow environments:
+**ICEGUARD** (built by Team **FrostByte**) is an **offline-first tourist safety and emergency relay platform** built for zero-connectivity snow environments:
 
 1. **Bluetooth Low Energy (BLE) Mesh & Store-and-Forward SOS:**
    - When a stranded tourist triggers an SOS (or a fall/immobility alert is detected), their phone broadcasts a compact, encrypted emergency packet over **BLE / Nearby Connections**.
