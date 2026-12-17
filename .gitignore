@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Dependencies & Build
+node_modules/
+.gradle/
+build/
+dist/
+__pycache__/
+*.pyc
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Local reference repo
+AEGIS-Autonomous-Emergency-Geospatial-Identity-Safeguard-/
