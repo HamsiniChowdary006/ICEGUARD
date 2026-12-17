@@ -63,9 +63,3 @@ Every year, trekkers and tourists traveling through remote high-altitude snow re
 | **Pushkar Kulkarni** | `@pushkarkulkarni` |
 | **Hamsini Chowdary Daruvuri** | `@Hamsini` (Team Leader) |
 | **Shravani Noothi** | `@shravaninoothi` |
-
----
-
-## 📚 Reference Inspiration
-
-- Inspired by the offline mesh, geospatial safety, and privacy-preserving digital ID architecture explored in `AEGIS-Autonomous-Emergency-Geospatial-Identity-Safeguard-`.
