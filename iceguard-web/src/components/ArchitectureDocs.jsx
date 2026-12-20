@@ -5,7 +5,7 @@ import { ARCH_LAYERS, DOC_TABS } from '../data/iceguardData';
 const CODE_FILES = {
   features: 'sos-payload.json',
   sensors: 'check-in.state',
-  contract: 'AegisTouristID.sol',
+  contract: 'IceGuardTouristID.sol',
   aws: 'deploy.sh',
 };
 

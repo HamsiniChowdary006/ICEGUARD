@@ -353,33 +353,27 @@ pre,
 }
 
 .badge-safe {
-  border-color: rgba(16, 185, 129, 0.3);
-  background: rgba(16, 185, 129, 0.15);
-  color: #6ee7b7;
-}
-
-.badge-caution {
-  border-color: rgba(245, 158, 11, 0.3);
-  background: rgba(245, 158, 11, 0.15);
-  color: #fcd34d;
-}
-
-.badge-high {
-  border-color: rgba(255, 99, 99, 0.32);
-  background: rgba(255, 77, 79, 0.16);
-  color: #fca5a5;
-}
-
-.badge-cyan {
-  border-color: rgba(56, 189, 248, 0.3);
-  background: rgba(56, 189, 248, 0.13);
-  color: #7dd3fc;
-}
-
-.badge-on-light.badge-safe {
   border-color: rgba(10, 138, 106, 0.2);
   background: var(--green-soft);
   color: #08735a;
+}
+
+.badge-caution {
+  border-color: rgba(190, 110, 12, 0.24);
+  background: #fff4e5;
+  color: var(--amber);
+}
+
+.badge-high {
+  border-color: rgba(205, 48, 48, 0.22);
+  background: #fdecec;
+  color: #b42318;
+}
+
+.badge-cyan {
+  border-color: rgba(29, 95, 214, 0.22);
+  background: var(--blue-soft);
+  color: var(--blue-dark);
 }
 
 ::-webkit-scrollbar {

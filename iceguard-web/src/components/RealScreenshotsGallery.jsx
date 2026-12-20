@@ -30,7 +30,7 @@ export default function RealScreenshotsGallery() {
             <h2 className="section-title">The Android build, unedited.</h2>
           </div>
           <p className="section-lead">
-            These are real captures from the AEGIS Jetpack Compose app that ICEGUARD adapts. Each
+            These are real captures from the Jetpack Compose Android build behind ICEGUARD. Each
             preview screen above maps directly to one of these source screens. Open any capture to
             inspect it full size.
           </p>
@@ -54,7 +54,7 @@ export default function RealScreenshotsGallery() {
                   <Maximize2 size={15} aria-hidden="true" />
                 </span>
                 <strong className="capture-title">{shot.title}</strong>
-                <span className="capture-source mono">{shot.aegisScreen}</span>
+                <span className="capture-source mono">{shot.sourceFile}</span>
                 <span className="capture-map">{shot.iceguardMapping}</span>
               </span>
             </button>
@@ -77,7 +77,7 @@ export default function RealScreenshotsGallery() {
 
             <div className="lightbox-copy">
               <div className="lightbox-top">
-                <span className="source-chip">{selected.aegisScreen}</span>
+                <span className="source-chip">{selected.sourceFile}</span>
                 <button
                   type="button"
                   className="icon-btn"
@@ -90,9 +90,9 @@ export default function RealScreenshotsGallery() {
               <h3 id="lightbox-title">{selected.title}</h3>
               <p>{selected.iceguardMapping}</p>
               <div className="lightbox-flow">
-                <span>AEGIS Android screen</span>
+                <span>ICEGUARD Android screen</span>
                 <ArrowRight size={15} aria-hidden="true" />
-                <span>ICEGUARD Himalayan adaptation</span>
+                <span>Himalayan cold-zone adaptation</span>
               </div>
             </div>
           </div>
