@@ -96,7 +96,7 @@ export default function App() {
     let reconnectTimer = null;
 
     const connectWs = () => {
-      ws = new WebSocket('ws://localhost:5000');
+      ws = new WebSocket(import.meta.env.VITE_WS_URL || 'ws://localhost:5000');
       ws.onopen = () => {
         setWsConnected(true);
       };
