@@ -116,7 +116,7 @@ export const SNOW_ZONES = [
 export const SCREEN_EXPLAINERS = {
   home: {
     title: 'Home — Offline Safety & Hypothermia Check-In',
-    aegisSource: 'HomeScreen.kt + HomeViewModel.kt',
+    source: 'HomeScreen.kt + HomeViewModel.kt',
     summary:
       'Displays live on-device GNSS coordinates, active Himalayan snow-zone geofence status, BLE mesh peer count, and the interactive Hypothermia / Inactivity Check-In state machine.',
     highlights: [
@@ -127,7 +127,7 @@ export const SCREEN_EXPLAINERS = {
   },
   zones: {
     title: 'Snow Zones — Pre-Cached Offline Geofences',
-    aegisSource: 'ZonesScreen.kt + DemoSafetyZoneRepository.kt',
+    source: 'ZonesScreen.kt + DemoSafetyZoneRepository.kt',
     summary:
       'Lists pre-cached Himalayan corridors (Khardung La, Kunzum Pass, Rohtang/Atal Tunnel, Tungnath, Pangong) with altitude, ambient temperature, risk score, and nearby BLE peers.',
     highlights: [
@@ -138,7 +138,7 @@ export const SCREEN_EXPLAINERS = {
   },
   detail: {
     title: 'Zone Detail — Sybil-Resistant Hazard Confidence',
-    aegisSource: 'ZoneDetailScreen.kt + HazardConfidenceEngine.js',
+    source: 'ZoneDetailScreen.kt + HazardConfidenceEngine.js',
     summary:
       'Combines weighted hazard reports (Authority 3x, Verified Guide 2x, Tourist 1x) inside a 2-hour temporal window and routes to the closest capable S&R post.',
     highlights: [
@@ -149,7 +149,7 @@ export const SCREEN_EXPLAINERS = {
   },
   sos: {
     title: 'Emergency SOS & Sub-Zero Survival Mode',
-    aegisSource: 'EmergencyViewModel.kt + DualChannelTransport',
+    source: 'EmergencyViewModel.kt + DualChannelTransport',
     summary:
       'Triggers a resilient multi-channel SOS: WebSockets when online, ultra-compact Base64 SMS fallback on weak 2G, and BLE / Nearby Connections store-and-forward in total dead zones.',
     highlights: [
@@ -160,7 +160,7 @@ export const SCREEN_EXPLAINERS = {
   },
   id: {
     title: 'Digital Tourist ID — Zero-PII Keccak-256 Voucher',
-    aegisSource: 'TouristIdScreen.kt + AegisTouristID.sol',
+    source: 'TouristIdScreen.kt + IceGuardTouristID.sol',
     summary:
       'Stores only canonical keccak256(touristId + ":" + salt) commitments and trip validity timestamps on-chain — zero raw Passport or Aadhaar PII is ever exposed on relay nodes.',
     highlights: [
@@ -226,37 +226,37 @@ export const REAL_SCREENSHOTS = [
   {
     file: '/screenshots/01_home.png',
     title: 'Home & Safety Status',
-    aegisScreen: 'HomeScreen.kt',
+    sourceFile: 'HomeScreen.kt',
     iceguardMapping:
       'Becomes the Himalayan Cold-Zone Home screen with offline GNSS coordinates, active snow-zone banner, and hypothermia check-in.',
   },
   {
     file: '/screenshots/02_zones.png',
     title: 'Offline Safety Zones',
-    aegisScreen: 'ZonesScreen.kt',
+    sourceFile: 'ZonesScreen.kt',
     iceguardMapping:
       'Adapted to pre-cached Ladakh, Spiti, Rohtang, and Tungnath snow corridors with elevation and risk badges.',
   },
   {
     file: '/screenshots/03_detail.png',
     title: 'Zone Detail & Rescue Post',
-    aegisScreen: 'ZoneDetailScreen.kt',
+    sourceFile: 'ZoneDetailScreen.kt',
     iceguardMapping:
       'Displays avalanche/whiteout advisories, Sybil-resistant hazard confidence, and nearest ITBP / BRO / SDRF post.',
   },
   {
     file: '/screenshots/04_sos.png',
     title: 'Emergency SOS Dispatch',
-    aegisScreen: 'EmergencyViewModel.kt',
+    sourceFile: 'EmergencyViewModel.kt',
     iceguardMapping:
       'Enhanced with Sub-Zero Battery Survival Mode, Base64 SMS fallback, and BLE mesh store-and-forward broadcast.',
   },
   {
     file: '/screenshots/06_tourist_id.png',
     title: 'Zero-PII Digital Tourist ID',
-    aegisScreen: 'TouristIdScreen.kt',
+    sourceFile: 'TouristIdScreen.kt',
     iceguardMapping:
-      'Backed by AegisTouristID.sol keccak256 commitments so rescuers verify identity without exposing raw PII on relay nodes.',
+      'Backed by IceGuardTouristID.sol keccak256 commitments so rescuers verify identity without exposing raw PII on relay nodes.',
   },
 ];
 
@@ -276,7 +276,7 @@ export const ARCH_LAYERS = [
   {
     step: '03',
     title: 'Zero-PII Blockchain ID',
-    tech: 'AegisTouristID.sol • Keccak-256 • Sepolia',
+    tech: 'IceGuardTouristID.sol • Keccak-256 • Sepolia',
     desc: 'Stores only hashed commitments and validity windows on-chain; raw passport/Aadhaar never leaves the user.',
   },
   {
@@ -297,9 +297,9 @@ export const DOC_TABS = [
   {
     id: 'features',
     label: 'Core Capabilities',
-    heading: 'How AEGIS Powers ICEGUARD in Extreme Cold Zones',
+    heading: 'How ICEGUARD Works in Extreme Cold Zones',
     body: [
-      'ICEGUARD inherits AEGIS’s full offline-first architecture and specializes it for high-altitude Himalayan snow belts (Ladakh, Spiti Valley, Rohtang/Atal Tunnel, Kedarnath/Tungnath, Sikkim).',
+      'ICEGUARD is an offline-first emergency response architecture built for high-altitude Himalayan snow belts (Ladakh, Spiti Valley, Rohtang/Atal Tunnel, Kedarnath/Tungnath, Sikkim).',
       '1. BLE Mesh Store-and-Forward: Stranded devices broadcast compact encrypted SOS packets to passing trekkers, guides, and BRO convoys until any node reaches connectivity.',
       '2. On-Device Offline Geofencing: Pre-cached snow, avalanche, and whiteout polygons run locally via GNSS with zero internet.',
       '3. Sub-Zero Survival Mode: Low-duty-cycle BLE advertising + 96-byte Base64 SMS fallback preserves battery in -15°C to -25°C conditions.',
@@ -323,7 +323,7 @@ export const DOC_TABS = [
     label: 'Sensor Fusion',
     heading: 'Multi-Phase Risk Engine & Hypothermia Check-In',
     body: [
-      'High-altitude mountain roads and trekking trails produce constant vibration. ICEGUARD uses AEGIS’s 3-phase state machine (BEFORE → EVENT → AFTER) to eliminate false alarms.',
+      'High-altitude mountain roads and trekking trails produce constant vibration. ICEGUARD uses a 3-phase state machine (BEFORE → EVENT → AFTER) to eliminate false alarms.',
       'Fall / Impact Filter: Linear acceleration spikes are cross-checked against gyroscope orientation and post-event immobility.',
       'Hypothermia Inactivity Monitor: NORMAL → CHECK_REQUIRED → USER_PROMPTED → SAFE_CONFIRMED or NO_RESPONSE (auto-SOS).',
     ],
@@ -336,12 +336,12 @@ export const DOC_TABS = [
   {
     id: 'contract',
     label: 'Smart Contract',
-    heading: 'AegisTouristID.sol — Privacy-Preserving Identity',
+    heading: 'IceGuardTouristID.sol — Privacy-Preserving Identity',
     body: [
       'Relay nodes in a BLE mesh are untrusted third-party phones. ICEGUARD never broadcasts names, Aadhaar, or passport numbers over the mesh.',
       'Instead, only a canonical keccak256(touristId + ":" + salt) commitment is registered on-chain and carried in the SOS packet.',
     ],
-    code: `contract AegisTouristID {
+    code: `contract IceGuardTouristID {
     struct IDVoucher {
         bytes32 idHash;
         bytes32 itineraryHash;
@@ -365,7 +365,7 @@ export const DOC_TABS = [
     heading: 'AWS Deployment Stack for WinterHacks',
     body: [
       'Frontend Showcase & Command Dashboard: Hosted on AWS Amplify (or Amazon S3 + CloudFront) with automatic CI/CD from GitHub.',
-      'Real-Time Gateway & Compute: Amazon API Gateway (REST + WebSockets) backed by AWS Lambda / ECS Fargate running the Node.js AEGIS spatial engine.',
+      'Real-Time Gateway & Compute: Amazon API Gateway (REST + WebSockets) backed by AWS Lambda / ECS Fargate running the Node.js ICEGUARD spatial engine.',
       'Spatial & Telemetry Storage: Amazon RDS for PostgreSQL (PostGIS) for geofence polygons and responder routing, plus Amazon DynamoDB for high-throughput BLE hop logs and Amazon SNS for ITBP/SDRF SMS dispatch.',
     ],
     code: `# Quick AWS Amplify / S3 Deploy (iceguard-web)

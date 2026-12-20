@@ -308,7 +308,7 @@ export default function App() {
                       <CheckCircle2 size={16} aria-hidden="true" />
                       <span>RescueabilityEngine routed ITBP Alpine Alpha</span>
                     </div>
-                    <code>AEGIS2|ICE-8F29|32.39,77.63|4551m</code>
+                    <code>ICEGUARD2|ICE-8F29|32.39,77.63|4551m</code>
                   </div>
                 </div>
               </div>
@@ -328,7 +328,7 @@ export default function App() {
                 <Brand compact />
                 <p>
                   Offline-first emergency response for the Indian Himalayas. Built for AWS
-                  WinterHacks 2026 on the open-source AEGIS Core.
+                  WinterHacks 2026.
                 </p>
                 <div className="footer-links">
                   <a
@@ -337,13 +337,6 @@ export default function App() {
                     rel="noreferrer"
                   >
                     ICEGUARD on GitHub <ExternalLink size={14} />
-                  </a>
-                  <a
-                    href="https://github.com/Jayant-kernel/AEGIS-Autonomous-Emergency-Geospatial-Identity-Safeguard-"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    AEGIS Core on GitHub <ExternalLink size={14} />
                   </a>
                 </div>
               </div>

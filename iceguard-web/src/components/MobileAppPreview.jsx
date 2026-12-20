@@ -80,7 +80,7 @@ export default function MobileAppPreview() {
                     <>
                       <div className="app-row app-row--top">
                         <div>
-                          <p className="app-overline">ICEGUARD · AEGIS CORE</p>
+                          <p className="app-overline">ICEGUARD · OFFLINE SAFETY</p>
                           <h3 className="app-greeting">Aryan · Ladakh trek</h3>
                         </div>
                         <span className="badge badge-high">HIGH RISK</span>
@@ -277,7 +277,7 @@ export default function MobileAppPreview() {
                           Ultra-compact SMS / BLE payload
                         </p>
                         <code className="app-payload">
-                          AEGIS2|ICE-8F29|32.3982,77.6361|4551m|-16C|B24|H0
+                          ICEGUARD2|ICE-8F29|32.3982,77.6361|4551m|-16C|B24|H0
                         </code>
                       </div>
                     </>
@@ -390,7 +390,7 @@ export default function MobileAppPreview() {
             <div className="screen-brief">
               <div className="screen-brief-top">
                 <span className="source-chip">
-                  <Radio size={13} aria-hidden="true" /> {explainer.aegisSource}
+                  <Radio size={13} aria-hidden="true" /> {explainer.source}
                 </span>
                 <span className="badge badge-safe badge-on-light">
                   <ThermometerSnowflake size={12} aria-hidden="true" /> Cold-zone adapted
