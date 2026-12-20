@@ -27,7 +27,7 @@ export const SNOW_ZONES = [
     name: 'Kunzum Pass – Spiti Corridor',
     region: 'Spiti Valley • Himachal',
     altitude: '4,551 m',
-    temp: '-14°C',
+    temp: '-16°C',
     status: 'HIGH_RISK',
     riskScore: 76,
     peers: 2,
@@ -188,7 +188,7 @@ export const MESH_SIM_STEPS = [
     id: 1,
     title: 'Passing Trekker (Hop 1)',
     role: 'Store-and-Forward Relay',
-    location: '1.2 km West Ridge (BLE Range ~85m)',
+    location: '1.2 km West Ridge (BLE Range ~265 m)',
     status: 'Packet Cached in Room DB RelayInbox',
     detail:
       'A passing trekker’s ICEGUARD app silently receives, verifies signature, stores the SOS packet in RelayInboxEntity, and continues walking toward the pass.',

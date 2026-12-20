@@ -1,94 +1,103 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Smartphone, Maximize2, X, ArrowRight } from 'lucide-react';
 import { REAL_SCREENSHOTS } from '../data/iceguardData';
 
 export default function RealScreenshotsGallery() {
   const [selected, setSelected] = useState(null);
 
+  useEffect(() => {
+    if (!selected) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setSelected(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selected]);
+
   return (
     <section id="real-screenshots" className="section">
       <div className="container">
-        <span className="section-kicker">
-          <Smartphone size={14} /> Real Android App Captures
-        </span>
-        <h2 className="section-title">
-          Actual Jetpack Compose Screenshots from the AEGIS Mobile App
-        </h2>
-        <p className="section-subtitle">
-          Every screen in our interactive ICEGUARD preview maps directly to a working Jetpack
-          Compose screen in <code className="mono">aegis-android</code>. Click any screenshot to
-          inspect it full-size.
-        </p>
-
-        <div className="gallery-grid">
-          {REAL_SCREENSHOTS.map((shot) => (
-            <div
-              key={shot.file}
-              className="glass-card screenshot-card"
-              onClick={() => setSelected(shot)}
-              style={{ cursor: 'pointer' }}
-            >
-              <div className="screenshot-thumb-wrap">
-                <img src={shot.file} alt={shot.title} loading="lazy" />
-              </div>
-
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                  <strong style={{ fontSize: '0.94rem' }}>{shot.title}</strong>
-                  <Maximize2 size={14} color="#38bdf8" />
-                </div>
-                <div className="mono" style={{ fontSize: '0.72rem', color: '#38bdf8', marginBottom: 6 }}>
-                  {shot.aegisScreen}
-                </div>
-                <p style={{ fontSize: '0.8rem', color: '#94a3b8', lineHeight: 1.45 }}>
-                  {shot.iceguardMapping}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">
+              <Smartphone size={15} /> Real Android captures
+            </p>
+            <h2 className="section-title">The Android build, unedited.</h2>
+          </div>
+          <p className="section-lead">
+            These are real captures from the AEGIS Jetpack Compose app that ICEGUARD adapts. Each
+            preview screen above maps directly to one of these source screens. Open any capture to
+            inspect it full size.
+          </p>
         </div>
 
-        {/* Lightbox */}
-        {selected && (
-          <div className="lightbox-backdrop" onClick={() => setSelected(null)}>
-            <div
-              className="glass-card lightbox-modal"
-              onClick={(e) => e.stopPropagation()}
+        <div className="gallery-grid">
+          {REAL_SCREENSHOTS.map((shot, index) => (
+            <button
+              type="button"
+              key={shot.file}
+              className="capture-card"
+              aria-label={`Open full-size capture: ${shot.title}`}
+              onClick={() => setSelected(shot)}
             >
-              <div style={{ background: '#040913', borderRadius: 18, padding: 8, border: '1px solid rgba(125,211,252,0.2)' }}>
-                <img
-                  src={selected.file}
-                  alt={selected.title}
-                  style={{ width: '100%', borderRadius: 12, display: 'block' }}
-                />
-              </div>
+              <span className="capture-image">
+                <img src={shot.file} alt="" loading="lazy" />
+              </span>
+              <span className="capture-body">
+                <span className="capture-top">
+                  <span className="capture-index">{String(index + 1).padStart(2, '0')}</span>
+                  <Maximize2 size={15} aria-hidden="true" />
+                </span>
+                <strong className="capture-title">{shot.title}</strong>
+                <span className="capture-source mono">{shot.aegisScreen}</span>
+                <span className="capture-map">{shot.iceguardMapping}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
 
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                  <span className="badge badge-cyan">{selected.aegisScreen}</span>
-                  <button
-                    className="btn btn-secondary"
-                    style={{ padding: '0.35rem 0.6rem' }}
-                    onClick={() => setSelected(null)}
-                    aria-label="Close modal"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-                <h3 style={{ fontSize: '1.45rem', marginBottom: 10 }}>{selected.title}</h3>
-                <p style={{ color: '#cbd5e1', fontSize: '0.96rem', marginBottom: 16 }}>
-                  {selected.iceguardMapping}
-                </p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', color: '#38bdf8' }}>
-                  <span>AEGIS Android UI</span>
-                  <ArrowRight size={14} />
-                  <span>ICEGUARD Himalayan Adaptation</span>
-                </div>
+      {selected && (
+        <div className="lightbox-backdrop" onClick={() => setSelected(null)}>
+          <div
+            className="lightbox-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="lightbox-image">
+              <img src={selected.file} alt={`${selected.title} Android capture`} />
+            </div>
+
+            <div className="lightbox-copy">
+              <div className="lightbox-top">
+                <span className="source-chip">{selected.aegisScreen}</span>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => setSelected(null)}
+                  aria-label="Close image viewer"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+              <h3 id="lightbox-title">{selected.title}</h3>
+              <p>{selected.iceguardMapping}</p>
+              <div className="lightbox-flow">
+                <span>AEGIS Android screen</span>
+                <ArrowRight size={15} aria-hidden="true" />
+                <span>ICEGUARD Himalayan adaptation</span>
               </div>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

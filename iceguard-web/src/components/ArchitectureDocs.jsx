@@ -1,48 +1,69 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Layers, Cloud, Terminal } from 'lucide-react';
 import { ARCH_LAYERS, DOC_TABS } from '../data/iceguardData';
 
+const CODE_FILES = {
+  features: 'sos-payload.json',
+  sensors: 'check-in.state',
+  contract: 'AegisTouristID.sol',
+  aws: 'deploy.sh',
+};
+
 export default function ArchitectureDocs() {
-  const [activeTabId, setActiveTabId] = useState('features');
-  const activeTab = DOC_TABS.find((t) => t.id === activeTabId) || DOC_TABS[0];
+  const [activeTabId, setActiveTabId] = useState(() =>
+    typeof window !== 'undefined' && window.location.hash === '#aws-deploy' ? 'aws' : 'features',
+  );
+  const activeTab = DOC_TABS.find((tab) => tab.id === activeTabId) || DOC_TABS[0];
+
+  useEffect(() => {
+    const onHashChange = () => {
+      if (window.location.hash === '#aws-deploy') setActiveTabId('aws');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   return (
     <section id="architecture" className="section">
       <div className="container">
-        <span className="section-kicker">
-          <Layers size={14} /> System &amp; AWS Cloud Architecture
-        </span>
-        <h2 className="section-title">
-          Complete End-to-End Architecture &amp; Technical Documentation
-        </h2>
-        <p className="section-subtitle">
-          How ICEGUARD unifies offline-first Android geofencing, BLE mesh store-and-forward,
-          Ethereum Sepolia zero-PII identity, and AWS cloud dispatch.
-        </p>
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">
+              <Layers size={15} /> Architecture & AWS
+            </p>
+            <h2 className="section-title">From a ridge to a rescue team.</h2>
+          </div>
+          <p className="section-lead">
+            Five layers connect the phone in a trekker’s pocket to ITBP, BRO and SDRF command
+            posts — with no cellular network required until the packet reaches a gateway.
+          </p>
+        </div>
 
-        {/* 5-Layer Architecture Pipeline */}
-        <div className="arch-layers">
+        <div className="arch-pipeline">
           {ARCH_LAYERS.map((layer) => (
-            <div key={layer.step} className="arch-layer-card">
-              <div className="mono" style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 700 }}>
-                LAYER {layer.step}
+            <article key={layer.step} className="arch-step">
+              <div className="arch-step-top">
+                <span className="arch-step-num">{layer.step}</span>
+                <span className="arch-step-rule" aria-hidden="true" />
               </div>
-              <h3 style={{ fontSize: '1.05rem' }}>{layer.title}</h3>
-              <div style={{ fontSize: '0.74rem', color: '#a78bfa', fontWeight: 600 }}>
-                {layer.tech}
-              </div>
-              <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5 }}>{layer.desc}</p>
-            </div>
+              <h3>{layer.title}</h3>
+              <p className="arch-tech">{layer.tech}</p>
+              <p className="arch-desc">{layer.desc}</p>
+            </article>
           ))}
         </div>
 
-        {/* Tabbed Technical Reference */}
-        <div id="aws-deploy" className="glass-card" style={{ padding: '1.6rem' }}>
-          <div className="doc-tabs">
+        <div id="aws-deploy" className="docs-panel">
+          <div className="docs-tabs" role="tablist" aria-label="Technical documentation">
             {DOC_TABS.map((tab) => (
               <button
+                type="button"
                 key={tab.id}
-                className={`doc-tab ${activeTabId === tab.id ? 'active' : ''}`}
+                role="tab"
+                id={`doc-tab-${tab.id}`}
+                aria-selected={activeTabId === tab.id}
+                aria-controls={`doc-panel-${tab.id}`}
+                className={`doc-tab ${activeTabId === tab.id ? 'is-active' : ''}`}
                 onClick={() => setActiveTabId(tab.id)}
               >
                 {tab.label}
@@ -50,23 +71,27 @@ export default function ArchitectureDocs() {
             ))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '1.5rem', alignItems: 'start' }}>
-            <div>
-              <h3 style={{ fontSize: '1.35rem', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Cloud size={20} color="#38bdf8" /> {activeTab.heading}
+          <div
+            className="docs-content"
+            role="tabpanel"
+            id={`doc-panel-${activeTab.id}`}
+            aria-labelledby={`doc-tab-${activeTab.id}`}
+          >
+            <div className="docs-copy">
+              <h3>
+                <Cloud size={22} aria-hidden="true" /> {activeTab.heading}
               </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {activeTab.body.map((para, idx) => (
-                  <p key={idx} style={{ color: '#cbd5e1', fontSize: '0.93rem' }}>
-                    {para}
-                  </p>
-                ))}
-              </div>
+              {activeTab.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.76rem', color: '#38bdf8', fontWeight: 700, marginBottom: 8 }}>
-                <Terminal size={14} /> TECHNICAL SPECIFICATION
+            <div className="code-panel">
+              <div className="code-head">
+                <span>
+                  <Terminal size={14} aria-hidden="true" /> {CODE_FILES[activeTab.id]}
+                </span>
+                <span>read-only</span>
               </div>
               <pre className="code-block">
                 <code>{activeTab.code}</code>

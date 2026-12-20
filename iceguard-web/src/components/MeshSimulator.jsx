@@ -1,6 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import { Play, StepForward, RotateCcw, Radio, CheckCircle2, ArrowRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  Play,
+  Pause,
+  StepForward,
+  RotateCcw,
+  Radio,
+  Smartphone,
+  Footprints,
+  Truck,
+  RadioTower,
+  ArrowRight,
+} from 'lucide-react';
 import { MESH_SIM_STEPS } from '../data/iceguardData';
+
+const NODE_ICONS = [Smartphone, Footprints, Truck, RadioTower];
 
 export default function MeshSimulator() {
   const [stepIndex, setStepIndex] = useState(0);
@@ -8,30 +21,33 @@ export default function MeshSimulator() {
 
   useEffect(() => {
     if (!playing) return undefined;
-    const timer = setInterval(() => {
-      setStepIndex((prev) => {
-        if (prev >= MESH_SIM_STEPS.length - 1) {
+    const timer = window.setInterval(() => {
+      setStepIndex((previous) => {
+        if (previous >= MESH_SIM_STEPS.length - 1) {
           setPlaying(false);
-          return prev;
+          return previous;
         }
-        return prev + 1;
+        return previous + 1;
       });
-    }, 1800);
-    return () => clearInterval(timer);
+    }, 1900);
+    return () => window.clearInterval(timer);
   }, [playing]);
 
   const current = MESH_SIM_STEPS[stepIndex];
+  const atEnd = stepIndex >= MESH_SIM_STEPS.length - 1;
 
   const handlePlay = () => {
-    if (stepIndex >= MESH_SIM_STEPS.length - 1) {
-      setStepIndex(0);
+    if (playing) {
+      setPlaying(false);
+      return;
     }
-    setPlaying((p) => !p);
+    if (atEnd) setStepIndex(0);
+    setPlaying(true);
   };
 
   const handleNext = () => {
     setPlaying(false);
-    setStepIndex((prev) => (prev + 1) % MESH_SIM_STEPS.length);
+    setStepIndex((previous) => (previous + 1) % MESH_SIM_STEPS.length);
   };
 
   const handleReset = () => {
@@ -39,88 +55,116 @@ export default function MeshSimulator() {
     setStepIndex(0);
   };
 
+  const selectStep = (index) => {
+    setPlaying(false);
+    setStepIndex(index);
+  };
+
   return (
     <section id="mesh-simulator" className="section">
       <div className="container">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
+        <div className="section-heading">
           <div>
-            <span className="section-kicker">
-              <Radio size={14} /> Store-and-Forward BLE Mesh Simulator
-            </span>
-            <h2 className="section-title">
-              From Zero-Signal Snow Pass to AWS &amp; ITBP Dispatch
-            </h2>
-            <p className="section-subtitle">
-              Step through how an offline SOS packet hops across passing trekkers and BRO convoys
-              over Bluetooth Low Energy until it reaches a connected gateway.
+            <p className="eyebrow">
+              <Radio size={15} /> BLE mesh simulator
             </p>
+            <h2 className="section-title">One SOS. Four hops. Zero cell towers.</h2>
+          </div>
+          <p className="section-lead">
+            Follow a single encrypted packet from a stranded trekker at Kunzum Pass to an
+            AWS-connected rescue dispatch. Play it through, or step one hop at a time.
+          </p>
+        </div>
+
+        <div className="sim-toolbar">
+          <div className="sim-progress">
+            <span className="sim-progress-count">
+              Hop {stepIndex} of {MESH_SIM_STEPS.length - 1}
+            </span>
+            <span className="sim-progress-status">{current.status}</span>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.6rem' }}>
-            <button className="btn btn-primary" onClick={handlePlay}>
-              <Play size={15} /> {playing ? 'Pause' : 'Auto Simulate'}
+          <div className="sim-controls">
+            <button type="button" className="btn btn-primary" onClick={handlePlay}>
+              {playing ? <Pause size={15} /> : <Play size={15} />}
+              {playing ? 'Pause' : atEnd ? 'Replay relay' : 'Auto simulate'}
             </button>
-            <button className="btn btn-secondary" onClick={handleNext}>
-              <StepForward size={15} /> Next Hop
+            <button type="button" className="btn btn-outline" onClick={handleNext}>
+              <StepForward size={15} /> Next hop
             </button>
-            <button className="btn btn-secondary" onClick={handleReset}>
+            <button type="button" className="btn btn-text" onClick={handleReset}>
               <RotateCcw size={15} /> Reset
             </button>
           </div>
         </div>
 
-        <div className="mesh-nodes">
-          {MESH_SIM_STEPS.map((node, idx) => {
-            const isActive = idx === stepIndex;
-            const isCompleted = idx < stepIndex;
+        <div
+          className="relay-track"
+          style={{ '--relay-progress': `${(stepIndex / (MESH_SIM_STEPS.length - 1)) * 100}%` }}
+        >
+          <div className="relay-line" aria-hidden="true">
+            <span className="relay-line-fill" />
+          </div>
+
+          {MESH_SIM_STEPS.map((node, index) => {
+            const Icon = NODE_ICONS[index];
+            const isActive = index === stepIndex;
+            const isComplete = index < stepIndex;
             return (
-              <div
+              <button
+                type="button"
                 key={node.id}
-                onClick={() => {
-                  setPlaying(false);
-                  setStepIndex(idx);
-                }}
-                className={`mesh-node ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}
-                style={{ cursor: 'pointer' }}
+                className={`relay-node ${isActive ? 'is-active' : ''} ${
+                  isComplete ? 'is-complete' : ''
+                }`}
+                aria-pressed={isActive}
+                aria-label={`Show hop ${node.hopCount}: ${node.title}`}
+                onClick={() => selectStep(index)}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                  <span className="badge badge-cyan">HOP {node.hopCount}</span>
-                  {isCompleted && <CheckCircle2 size={16} color="#10b981" />}
-                  {isActive && !isCompleted && <span className="pulse-dot" />}
-                </div>
-                <h3 style={{ fontSize: '1rem', marginBottom: 4 }}>{node.title}</h3>
-                <div style={{ fontSize: '0.76rem', color: '#38bdf8', fontWeight: 600, marginBottom: 6 }}>
-                  {node.role}
-                </div>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{node.location}</div>
-              </div>
+                <span className="relay-marker">
+                  <Icon size={21} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <span className="relay-hop">Hop {node.hopCount}</span>
+                <strong className="relay-node-title">{node.title}</strong>
+                <span className="relay-role">{node.role}</span>
+                <span className="relay-location">{node.location}</span>
+              </button>
             );
           })}
         </div>
 
-        <div className="glass-card" style={{ padding: '1.5rem', display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '1.5rem' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-              <span className="badge badge-safe">{current.status}</span>
-              <span className="badge badge-cyan">{current.transport}</span>
+        <div className="sim-detail">
+          <div className="sim-copy" aria-live="polite">
+            <div className="sim-chips">
+              <span className="sim-status-chip">{current.status}</span>
+              <span className="source-chip">{current.transport}</span>
             </div>
-            <h3 style={{ fontSize: '1.25rem', marginBottom: 8 }}>{current.title}</h3>
-            <p style={{ color: '#cbd5e1', fontSize: '0.94rem', marginBottom: '1rem' }}>
-              {current.detail}
-            </p>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', color: '#94a3b8' }}>
-              <span>AWS Ingestion State:</span>
-              <ArrowRight size={14} color="#38bdf8" />
-              <strong style={{ color: '#f0f9ff' }}>{current.awsState}</strong>
+            <h3>{current.title}</h3>
+            <p>{current.detail}</p>
+            <div className="sim-aws">
+              <span>AWS ingestion state</span>
+              <ArrowRight size={15} aria-hidden="true" />
+              <strong>{current.awsState}</strong>
             </div>
           </div>
 
-          <div className="mesh-packet-box">
-            <div style={{ color: '#38bdf8', fontWeight: 700, marginBottom: 6 }}>
-              // LIVE RELAY PACKET INSPECTOR
+          <div className="packet-panel">
+            <div className="packet-head">
+              <span className="packet-title">
+                <span className="packet-dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                live-relay-packet.json
+              </span>
+              <span className="packet-live">
+                <span className="status-dot status-dot--bright" aria-hidden="true" /> live
+              </span>
             </div>
-            <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
-{`{
+            <pre>
+              <code>
+                {`{
   "packetId": "BLE-SOS-9941A",
   "voucherHash": "0x9b4e71a2...d409",
   "coords": [32.3982, 77.6361],
@@ -129,10 +173,11 @@ export default function MeshSimulator() {
   "batteryPct": 18,
   "hopCount": ${current.hopCount},
   "relayChain": ${JSON.stringify(
-    MESH_SIM_STEPS.slice(0, stepIndex + 1).map((s) => `NODE-${s.hopCount}`)
+    MESH_SIM_STEPS.slice(0, stepIndex + 1).map((step) => `NODE-${step.hopCount}`),
   )},
   "awsStatus": "${current.awsState}"
 }`}
+              </code>
             </pre>
           </div>
         </div>
